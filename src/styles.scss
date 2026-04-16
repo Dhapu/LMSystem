@@ -1,0 +1,68 @@
+@use '@angular/material' as mat;
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, 'Segoe UI', sans-serif;
+  background: var(--app-bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+:root {
+  --app-bg: #f8fafc;
+  --panel: #ffffff;
+  --panel-alt: #f1f5f9;
+  --line: #dbe4ee;
+  --text: #0f172a;
+  --muted: #475569;
+}
+
+body.dark-theme {
+  color-scheme: dark;
+  --app-bg: #0f172a;
+  --panel: #111827;
+  --panel-alt: #1f2937;
+  --line: #334155;
+  --text: #e5eefb;
+  --muted: #94a3b8;
+}
+
+body.dark-theme .mat-mdc-card,
+body.dark-theme .mat-drawer,
+body.dark-theme .mat-toolbar {
+  background: var(--panel);
+  color: var(--text);
+}
+
+body.dark-theme .mdc-text-field--filled,
+body.dark-theme .mdc-text-field--outlined {
+  background: transparent;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.mat-mdc-form-field {
+  min-width: 0;
+}
+
+.mat-mdc-card,
+.mat-drawer,
+.mat-toolbar {
+  box-sizing: border-box;
+}

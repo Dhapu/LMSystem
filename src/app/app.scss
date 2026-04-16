@@ -1,0 +1,167 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.shell {
+  min-height: 100vh;
+  background: var(--app-bg);
+}
+
+.sidebar {
+  width: 280px;
+  border-right: 1px solid var(--line);
+  padding: 1.25rem;
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-bottom: 1.5rem;
+}
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(135deg, #2563eb, #0f766e);
+}
+
+.brand h1,
+.brand p {
+  margin: 0;
+}
+
+.brand h1 {
+  font-size: 1rem;
+}
+
+.brand p {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem;
+  background: var(--panel-alt);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.user-card img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.user-card strong,
+.user-card span {
+  display: block;
+}
+
+.user-card span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.active-link {
+  background: rgba(37, 99, 235, 0.12);
+  border-radius: 8px;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.theme-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.logout-button {
+  width: 100%;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(14px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.toolbar-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  min-width: 0;
+}
+
+.route-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page {
+  padding: 1.5rem;
+}
+
+@media (max-width: 960px) {
+  .shell {
+    min-height: 100dvh;
+  }
+
+  .sidebar {
+    width: 240px;
+    max-width: calc(100vw - 2rem);
+  }
+
+  .toolbar {
+    padding-inline: 0.5rem;
+  }
+
+  .toolbar-title {
+    gap: 0.35rem;
+    width: calc(100vw - 6rem);
+  }
+
+  .page {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .brand {
+    margin-bottom: 1rem;
+  }
+
+  .user-card {
+    padding: 0.75rem;
+  }
+
+  .page {
+    padding: 0.75rem;
+  }
+}

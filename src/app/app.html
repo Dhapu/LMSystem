@@ -1,0 +1,68 @@
+@if (hideShell()) {
+  <router-outlet />
+} @else {
+  <mat-sidenav-container class="shell">
+    <mat-sidenav [mode]="isMobile() ? 'over' : 'side'" [opened]="!isMobile()" class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">N</div>
+        <div>
+          <h1>{{ title() }}</h1>
+          <p>Learning that ships</p>
+        </div>
+      </div>
+
+      @if (currentUser(); as user) {
+        <div class="user-card">
+          <img [src]="user.avatar" [alt]="user.name" />
+          <div>
+            <strong>{{ user.name }}</strong>
+            <span>{{ user.title || user.role }}</span>
+          </div>
+        </div>
+      }
+
+      <mat-nav-list>
+        @for (item of navItems(); track item.route) {
+          <a mat-list-item [routerLink]="item.route" routerLinkActive="active-link" (click)="closeSidebarIfMobile()">
+            <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+            <span matListItemTitle>{{ item.label }}</span>
+          </a>
+        }
+      </mat-nav-list>
+
+      <div class="sidebar-footer">
+        <div class="theme-row">
+          <mat-icon>dark_mode</mat-icon>
+          <mat-slide-toggle [checked]="darkMode()" (change)="toggleTheme()"></mat-slide-toggle>
+        </div>
+        <button mat-stroked-button class="logout-button" (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          Logout
+        </button>
+      </div>
+    </mat-sidenav>
+
+    <mat-sidenav-content>
+      <mat-toolbar class="toolbar">
+        <div class="toolbar-title">
+          @if (isMobile()) {
+            <button mat-icon-button class="menu-button" (click)="toggleSidebar()" aria-label="Open navigation">
+              <mat-icon>menu</mat-icon>
+            </button>
+          }
+          <mat-icon>school</mat-icon>
+          <span class="route-label">{{ routeLabel() }}</span>
+        </div>
+        <div class="toolbar-actions">
+          <button mat-icon-button [matBadge]="notificationsCount()" [matBadgeHidden]="notificationsCount() === 0">
+            <mat-icon>notifications</mat-icon>
+          </button>
+        </div>
+      </mat-toolbar>
+
+      <main class="page">
+        <router-outlet />
+      </main>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+}
